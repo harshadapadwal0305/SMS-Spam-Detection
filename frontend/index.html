@@ -1,1 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SMS Spam Detector</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+
+    /* =========================
+       PAGE
+    ========================= */
+
+    body {
+        background: #f5f3ef;
+        min-height: 100vh;
+        color: #202124;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    .header {
+        text-align: center;
+        margin-bottom: 32px;
+    }
+
+    .header-icon {
+        font-size: 42px;
+        margin-bottom: 5px;
+    }
+
+    .header h1 {
+        color: #171717;
+        font-size: 42px;
+        font-weight: 700;
+        letter-spacing: -1px;
+        margin-top: 10px;
+    }
+
+    .header p {
+        color: #77736c;
+        font-size: 16px;
+        margin-top: 8px;
+    }
+
+
+    /* =========================
+       MAIN CARD
+    ========================= */
+
+    .main-card {
+        max-width: 850px;
+        margin: auto;
+        border: 1px solid #e5e0d8;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #ffffff;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    }
+
+
+    /* =========================
+       CARD HEADER
+    ========================= */
+
+    .card-header-custom {
+        background: #1d1d1b;
+        color: white;
+        padding: 24px 28px;
+        border-bottom: 3px solid #c5a46d;
+    }
+
+    .card-header-custom h4 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 23px;
+        letter-spacing: 0.2px;
+    }
+
+    .card-header-custom small {
+        color: #cfcac1;
+        display: block;
+        margin-top: 5px;
+    }
+
+
+    /* =========================
+       INPUT AREA
+    ========================= */
+
+    .input-box {
+        background: #faf9f7;
+        padding: 20px;
+        border-radius: 14px;
+        border: 1px solid #ebe7df;
+    }
+
+    .form-label {
+        color: #292824;
+        margin-bottom: 9px;
+        font-size: 15px;
+    }
+
+    .form-control {
+        background: #ffffff;
+        border: 1px solid #d8d3ca;
+        border-radius: 10px;
+        padding: 13px 14px;
+        font-size: 15px;
+        color: #292824;
+        transition: all 0.2s ease;
+    }
+
+    .form-control::placeholder {
+        color: #aaa69f;
+    }
+
+    .form-control:focus {
+        border-color: #c5a46d;
+        box-shadow: 0 0 0 0.15rem rgba(197, 164, 109, 0.15);
+    }
+
+
+    /* =========================
+       DETECT BUTTON
+    ========================= */
+
+    .detect-btn {
+        background: #1d1d1b;
+        color: #ffffff;
+        border: 1px solid #1d1d1b;
+        padding: 13px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 16px;
+        letter-spacing: 0.3px;
+        transition: all 0.25s ease;
+    }
+
+    .detect-btn:hover {
+        background: #c5a46d;
+        border-color: #c5a46d;
+        color: #171717;
+        transform: translateY(-1px);
+    }
+
+    .detect-btn:disabled {
+        background: #77736c;
+        border-color: #77736c;
+    }
+
+
+    /* =========================
+       RESULT
+    ========================= */
+
+    #resultSection {
+        background: #faf9f7;
+        border: 1px solid #e7e1d7;
+        border-radius: 14px;
+        padding: 28px;
+    }
+
+    .result-title {
+        color: #77736c;
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    #prediction {
+        color: #1d1d1b;
+        font-size: 36px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 8px;
+    }
+
+    #confidence {
+        color: #a07e42;
+        font-size: 20px;
+        font-weight: 600;
+        margin-top: 5px;
+    }
+
+
+    /* =========================
+       ERROR
+    ========================= */
+
+    #errorMessage {
+        border-radius: 10px;
+        border: none;
+    }
+
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    .footer {
+        text-align: center;
+        color: #99948c;
+        font-size: 13px;
+        margin-top: 25px;
+        letter-spacing: 0.2px;
+    }
+
+</style>
+</head>
+
+
+<body>
+
+<div class="container py-5">
+
+
+    <!-- Header -->
+
+    <div class="header">
+
+        
+
+        <h1>
+            SMS Spam Detector
+        </h1>
+
+        <p>
+            Detect whether an SMS message is Spam or Ham
+            using Machine Learning.
+        </p>
+
+    </div>
+
+
+    <!-- Main Card -->
+
+    <div class="card shadow main-card">
+
+
+        <!-- Card Header -->
+
+        <div class="card-header-custom">
+
+            <h4>
+                📩 Enter Your SMS
+            </h4>
+
+            <small>
+                Enter the message you want to check
+            </small>
+
+        </div>
+
+
+        <div class="card-body p-4 p-md-5">
+
+
+            <!-- SMS Input -->
+
+            <div class="input-box">
+
+                <label
+                    for="message"
+                    class="form-label fw-semibold"
+                >
+                    💬 SMS Message
+                </label>
+
+                <textarea
+                    id="message"
+                    class="form-control"
+                    rows="5"
+                    placeholder="Enter your SMS message here..."
+                ></textarea>
+
+            </div>
+
+
+            <!-- Button -->
+
+            <div class="mt-4">
+
+                <button
+                    id="detectButton"
+                    type="button"
+                    class="btn btn-primary detect-btn w-100"
+                    onclick="detectSpam()"
+                >
+                    🔍 Detect Spam
+                </button>
+
+            </div>
+
+
+            <!-- Error -->
+
+            <div
+                id="errorMessage"
+                class="alert alert-danger d-none mt-4"
+            ></div>
+
+
+            <!-- Result -->
+
+            <div
+                id="resultSection"
+                class="d-none mt-4 text-center"
+            >
+
+                <div class="result-title fw-semibold">
+                    📊 Detection Result
+                </div>
+
+                <div
+                    id="prediction"
+                    class="fw-bold mt-2"
+                ></div>
+
+                <div
+                    id="confidence"
+                    class="fw-semibold mt-2"
+                ></div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <div class="footer">
+
+        📱 SMS Spam Detector
+        | Machine Learning Project
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+    // Spam Detection
+
+    async function detectSpam() {
+
+
+        const message =
+            document.getElementById("message").value;
+
+        const errorMessage =
+            document.getElementById("errorMessage");
+
+        const resultSection =
+            document.getElementById("resultSection");
+
+        const detectButton =
+            document.getElementById("detectButton");
+
+
+        // Hide previous messages
+
+        errorMessage.classList.add("d-none");
+
+        resultSection.classList.add("d-none");
+
+
+        // Validation
+
+        if (message.trim() === "") {
+
+            errorMessage.innerText =
+                "Please enter an SMS message.";
+
+            errorMessage.classList.remove("d-none");
+
+            return;
+
+        }
+
+
+        detectButton.disabled = true;
+
+        detectButton.innerText =
+            "Detecting...";
+
+
+        try {
+
+
+            // Send data to FastAPI
+
+            const response = await fetch(
+                "/detect",
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        message: message
+
+                    })
+
+                }
+            );
+
+
+            const data =
+                await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Detection failed"
+                );
+
+            }
+
+
+            // Show prediction
+
+            document.getElementById(
+                "prediction"
+            ).innerText =
+                data.Prediction;
+
+
+            // Show confidence
+
+            document.getElementById(
+                "confidence"
+            ).innerText =
+                "Confidence: " +
+                data.Confidence +
+                "%";
+
+
+            resultSection.classList.remove(
+                "d-none"
+            );
+
+
+        }
+
+
+        catch (error) {
+
+            console.error(error);
+
+            errorMessage.innerText =
+                "Unable to connect to the detection server.";
+
+            errorMessage.classList.remove(
+                "d-none"
+            );
+
+        }
+
+
+        detectButton.disabled = false;
+
+        detectButton.innerText =
+            "🔍 Detect Spam";
+
+    }
+
+
+</script>
+
+
+</body>
+
+</html>
